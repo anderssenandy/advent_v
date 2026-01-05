@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогодние Каникулы 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, #e8f4f8 0%, #f5f9f7 30%, #faf8f5 100%);
+            min-height: 100vh;
+            padding: 10px;
+            padding-top: 55px;
+            overflow-x: hidden;
+        }
+
+        /* ===== ГИРЛЯНДА ===== */
+        .garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .garland-wire {
+            position: absolute;
+            top: 20px;
+            left: -20px;
+            right: -20px;
+            height: 4px;
+            background: #2d5a4a;
+            border-radius: 2px;
+        }
+
+        .bulb {
+            position: absolute;
+            top: 22px;
+            width: 14px;
+            height: 20px;
+            border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+            animation: glow 0.8s ease-in-out infinite alternate;
+        }
+
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: #2d5a4a;
+            border-radius: 2px;
+        }
+
+        .bulb::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px;
+            height: 8px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            filter: blur(2px);
+        }
+
+        .bulb.red { 
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #e74c3c, #c0392b);
+            box-shadow: 0 0 10px #e74c3c, 0 0 20px #e74c3c, 0 0 30px #e74c3c, 0 0 40px rgba(231,76,60,0.5);
+        }
+        .bulb.yellow { 
+            background: radial-gradient(circle at 30% 30%, #fff176, #f1c40f, #f39c12);
+            box-shadow: 0 0 10px #f1c40f, 0 0 20px #f1c40f, 0 0 30px #f1c40f, 0 0 40px rgba(241,196,15,0.5);
+            animation-delay: 0.15s;
+        }
+        .bulb.green { 
+            background: radial-gradient(circle at 30% 30%, #69f0ae, #27ae60, #1e8449);
+            box-shadow: 0 0 10px #27ae60, 0 0 20px #27ae60, 0 0 30px #27ae60, 0 0 40px rgba(39,174,96,0.5);
+            animation-delay: 0.3s;
+        }
+        .bulb.blue { 
+            background: radial-gradient(circle at 30% 30%, #64b5f6, #3498db, #2980b9);
+            box-shadow: 0 0 10px #3498db, 0 0 20px #3498db, 0 0 30px #3498db, 0 0 40px rgba(52,152,219,0.5);
+            animation-delay: 0.45s;
+        }
+        .bulb.pink { 
+            background: radial-gradient(circle at 30% 30%, #f48fb1, #e91e8c, #c2185b);
+            box-shadow: 0 0 10px #e91e8c, 0 0 20px #e91e8c, 0 0 30px #e91e8c, 0 0 40px rgba(233,30,140,0.5);
+            animation-delay: 0.6s;
+        }
+        .bulb.orange { 
+            background: radial-gradient(circle at 30% 30%, #ffb74d, #e67e22, #d35400);
+            box-shadow: 0 0 10px #e67e22, 0 0 20px #e67e22, 0 0 30px #e67e22, 0 0 40px rgba(230,126,34,0.5);
+            animation-delay: 0.75s;
+        }
+
+        @keyframes glow {
+            0% { 
+                opacity: 0.7; 
+                filter: brightness(0.8);
+                transform: scale(0.95);
+            }
+            100% { 
+                opacity: 1; 
+                filter: brightness(1.3);
+                transform: scale(1.05);
+            }
+        }
+
+        /* ===== СНЕЖИНКИ ===== */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            animation: fall linear infinite;
+            text-shadow: 0 0 5px rgba(200, 220, 230, 0.8);
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.3; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== ЗАГОЛОВОК ===== */
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            color: #2d5a4a;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 5px;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 2rem;
+            color: #8ba9b9;
+            letter-spacing: 3px;
+        }
+
+        .header-decor {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .decor-line {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c9a962, transparent);
+        }
+
+        .decor-star { color: #c9a962; font-size: 1.5rem; }
+
+        /* ===== ЁЛОЧКИ ДЕКОРАТИВНЫЕ ===== */
+        .trees-side {
+            position: fixed;
+            bottom: 50px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .trees-left { 
+            left: 10px; 
+            pointer-events: auto;
+        }
+        .trees-right { right: 10px; }
+
+        .tree-svg {
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.15));
+        }
+
+        /* ===== ЗАЙЧИК ===== */
+        .bunny-container {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .bunny {
+            position: absolute;
+            bottom: 30px;
+            left: 75px;
+            transform: translateX(-30px);
+            z-index: 2;
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+        }
+
+        .bunny.visible {
+            transform: translateX(10px);
+            opacity: 1;
+        }
+
+        .bunny-container:hover .tree-svg {
+            filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.25));
+        }
+
+        /* ===== СЕТКА КАЛЕНДАРЯ ===== */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding: 10px 20px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* ===== ОКОШКО КАЛЕНДАРЯ ===== */
+        .calendar-door {
+            perspective: 1000px;
+            height: 120px;
+            cursor: pointer;
+        }
+
+        .door-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.1s;
+        }
+
+        .calendar-door:hover .door-container {
+            transform: scale(1.02);
+        }
+
+        /* Дверца */
+        .door {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: left center;
+            z-index: 2;
+        }
+
+        .door.open {
+            transform: rotateY(-160deg);
+            z-index: 1;
+        }
+
+        .door-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background: linear-gradient(145deg, #4a8b6e, #3a7259, #2d5a4a);
+            border-radius: 12px;
+            border: 3px solid #5a9b7e;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 
+                0 8px 25px rgba(0,0,0,0.2),
+                inset 0 2px 10px rgba(255,255,255,0.2);
+        }
+
+        .door-front::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 1px dashed rgba(255, 255, 255, 0.25);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        .day-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: #f5f1eb;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .month-label {
+            display: none;
+        }
+
+        .door-ornament {
+            position: absolute;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .door-ornament.top-left { top: 10px; left: 10px; }
+        .door-ornament.top-right { top: 10px; right: 10px; }
+        .door-ornament.bottom-left { bottom: 10px; left: 10px; }
+        .door-ornament.bottom-right { bottom: 10px; right: 10px; }
+
+        .door-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            transform: rotateY(180deg);
+            background: linear-gradient(145deg, #5a4a3a, #4a3a2a);
+            border-radius: 12px;
+        }
+
+        /* ===== КОНТЕНТ ЗА ДВЕРЦЕЙ (мини-превью) ===== */
+        .content-behind {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                inset 0 2px 10px rgba(0,0,0,0.08),
+                0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid #e8f0e8;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .content-behind:hover {
+            background: linear-gradient(145deg, #f0f8f4, #e8f4e8);
+        }
+
+        .content-mini-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: #2d5a4a;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .content-mini-hint {
+            font-size: 0.7rem;
+            color: #8ba9b9;
+            text-align: center;
+        }
+
+        .content-mini-count {
+            font-size: 0.75rem;
+            color: #3a7259;
+            margin-top: 8px;
+            padding: 4px 10px;
+            background: #e8f4e8;
+            border-radius: 10px;
+        }
+
+        /* ===== МОДАЛЬНОЕ ОКНО ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 450px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border: 3px solid #e8f0e8;
+            animation: modalIn 0.3s ease-out;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e8f4e8;
+        }
+
+        .modal-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: #2d5a4a;
+            font-weight: 600;
+        }
+
+        .modal-weekday {
+            font-size: 1rem;
+            color: #8ba9b9;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            color: #9b9b9b;
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: #e74c3c;
+        }
+
+        .modal-plans {
+            list-style: none;
+        }
+
+        /* ===== ЧЕК-ЛИСТ ===== */
+        .plan-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            background: linear-gradient(145deg, #f0f8f4, #e8f4e8);
+            border-radius: 12px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .plan-item:hover {
+            background: linear-gradient(145deg, #e8f4e8, #d8ece0);
+            transform: translateX(5px);
+        }
+
+        .plan-item.checked {
+            background: linear-gradient(145deg, #d4e8d4, #c8e0c8);
+        }
+
+        .plan-item.checked .plan-text {
+            text-decoration: line-through;
+            color: #8a9b8a;
+        }
+
+        .plan-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #3a7259;
+            border-radius: 6px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            transition: all 0.2s;
+        }
+
+        .plan-item.checked .plan-checkbox {
+            background: #3a7259;
+            border-color: #2d5a4a;
+        }
+
+        .plan-checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.2s;
+        }
+
+        .plan-item.checked .plan-checkbox::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .plan-content { flex: 1; }
+
+        .plan-text {
+            font-size: 1rem;
+            color: #3d4449;
+            line-height: 1.4;
+            transition: all 0.2s;
+        }
+
+        .plan-address {
+            font-size: 0.85rem;
+            color: #9b9b9b;
+            margin-top: 4px;
+        }
+
+        /* ===== ЁЛОЧКИ ВНИЗУ ===== */
+        .trees-bottom {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            padding-bottom: 10px;
+        }
+
+        /* Подпись */
+        footer {
+            text-align: center;
+            color: #5a8a6a;
+            padding: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1rem;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .trees-side { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .calendar-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .calendar-door {
+                height: 130px;
+            }
+            .day-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Гирлянда -->
+    <div class="garland">
+        <div class="garland-wire"></div>
+        <div id="bulbs"></div>
+    </div>
+
+    <!-- Снежинки -->
+    <div class="snowflakes" id="snowflakes"></div>
+
+    <!-- Декоративные ёлки по бокам -->
+    <div class="trees-side trees-left">
+        <div class="bunny-container" id="bunnyContainer">
+            <!-- Зайчик сбоку -->
+            <svg class="bunny" id="bunny" width="60" height="75" viewBox="0 0 70 90">
+                <!-- Тело -->
+                <ellipse cx="35" cy="65" rx="20" ry="18" fill="#a0a0a0"/>
+                <!-- Голова -->
+                <circle cx="35" cy="38" r="18" fill="#a8a8a8"/>
+                <!-- Уши -->
+                <ellipse cx="24" cy="18" rx="6" ry="16" fill="#9a9a9a" stroke="#888" stroke-width="1"/>
+                <ellipse cx="24" cy="18" rx="3.5" ry="12" fill="#f0b0b0"/>
+                <ellipse cx="46" cy="18" rx="6" ry="16" fill="#9a9a9a" stroke="#888" stroke-width="1"/>
+                <ellipse cx="46" cy="18" rx="3.5" ry="12" fill="#f0b0b0"/>
+                <!-- Мордочка -->
+                <ellipse cx="35" cy="45" rx="7" ry="5" fill="#d0d0d0"/>
+                <!-- Глаза -->
+                <circle cx="29" cy="35" r="3.5" fill="#333"/>
+                <circle cx="41" cy="35" r="3.5" fill="#333"/>
+                <circle cx="30" cy="34" r="1.2" fill="#fff"/>
+                <circle cx="42" cy="34" r="1.2" fill="#fff"/>
+                <!-- Носик -->
+                <ellipse cx="35" cy="43" rx="2.5" ry="2" fill="#ffb6c1"/>
+                <!-- Усики -->
+                <line x1="22" y1="43" x2="14" y2="41" stroke="#777" stroke-width="0.8"/>
+                <line x1="22" y1="45" x2="14" y2="46" stroke="#777" stroke-width="0.8"/>
+                <line x1="48" y1="43" x2="56" y2="41" stroke="#777" stroke-width="0.8"/>
+                <line x1="48" y1="45" x2="56" y2="46" stroke="#777" stroke-width="0.8"/>
+                <!-- Лапки -->
+                <ellipse cx="22" cy="78" rx="7" ry="4" fill="#9a9a9a"/>
+                <ellipse cx="48" cy="78" rx="7" ry="4" fill="#9a9a9a"/>
+            </svg>
+            <!-- Ёлка -->
+            <svg class="tree-svg" width="90" height="200" viewBox="0 0 80 200">
+                <polygon points="40,5 8,75 72,75" fill="#2d5a4a"/>
+                <polygon points="40,35 3,115 77,115" fill="#3a7259"/>
+                <polygon points="40,75 -2,175 82,175" fill="#4a8b6e"/>
+                <rect x="30" y="175" width="20" height="25" fill="#8b7355"/>
+            </svg>
+        </div>
+    </div>
+    <div class="trees-side trees-right">
+        <svg class="tree-svg" width="50" height="130" viewBox="0 0 60 160">
+            <polygon points="30,8 8,60 52,60" fill="#2d5a4a"/>
+            <polygon points="30,35 4,100 56,100" fill="#3a7259"/>
+            <polygon points="30,65 0,140 60,140" fill="#4a8b6e"/>
+            <rect x="23" y="140" width="14" height="18" fill="#8b7355"/>
+        </svg>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Новогодние Каникулы</h1>
+            <p class="subtitle">Январь 2026</p>
+            <div class="header-decor">
+                <div class="decor-line"></div>
+                <span class="decor-star">✦</span>
+                <div class="decor-line"></div>
+            </div>
+        </header>
+
+        <div class="calendar-grid" id="calendar"></div>
+
+        <div class="trees-bottom">
+            <svg width="30" height="50" viewBox="0 0 40 70">
+                <polygon points="20,5 5,30 35,30" fill="#3a7259"/>
+                <polygon points="20,18 2,50 38,50" fill="#4a8b6e"/>
+                <rect x="16" y="50" width="8" height="12" fill="#8b7355"/>
+            </svg>
+            <svg width="40" height="70" viewBox="0 0 55 95">
+                <polygon points="27.5,5 7,40 48,40" fill="#2d5a4a"/>
+                <polygon points="27.5,25 3,70 52,70" fill="#3a7259"/>
+                <rect x="21" y="70" width="11" height="18" fill="#8b7355"/>
+            </svg>
+            <svg width="50" height="85" viewBox="0 0 70 120">
+                <polygon points="35,5 10,45 60,45" fill="#2d5a4a"/>
+                <polygon points="35,30 5,80 65,80" fill="#3a7259"/>
+                <polygon points="35,55 0,110 70,110" fill="#4a8b6e"/>
+                <rect x="27" y="110" width="16" height="10" fill="#8b7355"/>
+            </svg>
+            <svg width="40" height="70" viewBox="0 0 55 95">
+                <polygon points="27.5,5 7,40 48,40" fill="#2d5a4a"/>
+                <polygon points="27.5,25 3,70 52,70" fill="#3a7259"/>
+                <rect x="21" y="70" width="11" height="18" fill="#8b7355"/>
+            </svg>
+            <svg width="30" height="50" viewBox="0 0 40 70">
+                <polygon points="20,5 5,30 35,30" fill="#3a7259"/>
+                <polygon points="20,18 2,50 38,50" fill="#4a8b6e"/>
+                <rect x="16" y="50" width="8" height="12" fill="#8b7355"/>
+            </svg>
+        </div>
+
+        <footer>
+            ❄ Уютных праздников! ❄
+        </footer>
+    </div>
+
+    <!-- Модальное окно -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">×</span>
+            <div class="modal-header">
+                <div class="modal-date" id="modalDate"></div>
+                <div class="modal-weekday" id="modalWeekday"></div>
+            </div>
+            <div class="modal-plans" id="modalPlans"></div>
+        </div>
+    </div>
+
+    <script>
+        // Данные планов
+        const plansData = {
+            1: {
+                weekday: 'Среда',
+                plans: [
+                    { text: 'Новый год', address: '' }
+                ]
+            },
+            2: {
+                weekday: 'Четверг',
+                plans: [
+                    { text: 'Сбор вещей', address: '' },
+                    { text: 'Шампанское на дорожку', address: '' },
+                    { text: 'Путь до домика', address: '' },
+                    { text: 'Новогодний ужин', address: '' }
+                ]
+            },
+            3: {
+                weekday: 'Пятница',
+                plans: [
+                    { text: 'Зарядка', address: '' },
+                    { text: 'Бег по снегу босиком', address: '' },
+                    { text: 'Прогулка', address: '' },
+                    { text: 'Баня и купель', address: '' },
+                    { text: 'Ужин', address: '' }
+                ]
+            },
+            4: {
+                weekday: 'Суббота',
+                plans: [
+                    { text: 'Завтрак', address: '' },
+                    { text: 'Просмотр кино «Крупная рыба»', address: '' },
+                    { text: 'Зарядка и бег босиком по снегу', address: '' },
+                    { text: 'Отдых на лыжной базе', address: 'Лесная улица, 21' },
+                    { text: 'Ужин', address: '' }
+                ]
+            },
+            5: {
+                weekday: 'Воскресенье',
+                plans: [
+                    { text: 'Зарядка', address: '' },
+                    { text: 'Завтрак', address: '' },
+                    { text: 'Конный клуб Equipark', address: '' },
+                    { text: 'Старый Баку', address: '' },
+                    { text: 'Ужин', address: '' }
+                ]
+            },
+            6: {
+                weekday: 'Понедельник',
+                plans: [
+                    { text: 'Зарядка', address: '' },
+                    { text: 'Завтрак', address: '' },
+                    { text: 'Итальянская сырная ферма', address: '' },
+                    { text: 'Усадьба «Домотканово»', address: '' },
+                    { text: 'Рождественская служба', address: '' }
+                ]
+            },
+            7: {
+                weekday: 'Вторник',
+                plans: [
+                    { text: 'Рождественский завтрак', address: '' },
+                    { text: 'Прогулка по лесу', address: '' },
+                    { text: 'Праздничный обед', address: '' },
+                    { text: 'СПА', address: '' },
+                    { text: 'Рождественский вечер', address: '' }
+                ]
+            },
+            8: {
+                weekday: 'Среда',
+                plans: [
+                    { text: 'Зарядка', address: '' },
+                    { text: 'Завтрак', address: '' },
+                    { text: 'Сборы', address: '' },
+                    { text: 'Отъезд', address: '' }
+                ]
+            }
+        };
+
+        // ===== РАБОТА С СОСТОЯНИЕМ =====
+        
+        // Загружаем состояние из URL или localStorage
+        function loadState() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlState = urlParams.get('p');
+            
+            if (urlState) {
+                // Декодируем состояние из URL
+                try {
+                    return decodeProgress(urlState);
+                } catch (e) {
+                    console.log('Не удалось загрузить состояние из URL');
+                }
+            }
+            
+            // Иначе берём из localStorage
+            return JSON.parse(localStorage.getItem('adventChecked') || '{}');
+        }
+
+        // Кодируем прогресс в короткую строку
+        function encodeProgress(checked) {
+            // Формат: "день:индексы,день:индексы" например "2:0.1.3,4:2"
+            const parts = [];
+            const byDay = {};
+            
+            Object.keys(checked).forEach(key => {
+                const [day, idx] = key.split('-');
+                if (!byDay[day]) byDay[day] = [];
+                byDay[day].push(idx);
+            });
+            
+            Object.keys(byDay).sort((a,b) => a-b).forEach(day => {
+                parts.push(`${day}:${byDay[day].join('.')}`);
+            });
+            
+            return parts.join(',');
+        }
+
+        // Декодируем прогресс из строки
+        function decodeProgress(str) {
+            const checked = {};
+            if (!str) return checked;
+            
+            str.split(',').forEach(part => {
+                const [day, indices] = part.split(':');
+                if (day && indices) {
+                    indices.split('.').forEach(idx => {
+                        checked[`${day}-${idx}`] = true;
+                    });
+                }
+            });
+            
+            return checked;
+        }
+
+        // Сохраняем состояние
+        function saveState() {
+            localStorage.setItem('adventChecked', JSON.stringify(checkedItems));
+        }
+
+        // Функция шеринга
+        function shareProgress() {
+            const encoded = encodeProgress(checkedItems);
+            const url = new URL(window.location.href);
+            url.search = encoded ? `?p=${encoded}` : '';
+            
+            navigator.clipboard.writeText(url.toString()).then(() => {
+                showToast('Ссылка скопирована!');
+            }).catch(() => {
+                // Фоллбэк для старых браузеров
+                const input = document.createElement('input');
+                input.value = url.toString();
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                showToast('Ссылка скопирована!');
+            });
+        }
+
+        // Показать toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        // Состояние чекбоксов
+        let checkedItems = loadState();
+
+        const ornaments = ['❄', '✦', '❅', '✧', '⚝', '✵', '❆'];
+
+        // Создание гирлянды
+        function createGarland() {
+            const container = document.getElementById('bulbs');
+            const colors = ['red', 'yellow', 'green', 'blue', 'pink', 'orange'];
+            const width = window.innerWidth;
+            const bulbCount = Math.floor(width / 50);
+            
+            for (let i = 0; i < bulbCount; i++) {
+                const bulb = document.createElement('div');
+                bulb.className = `bulb ${colors[i % colors.length]}`;
+                bulb.style.left = `${(i + 0.5) * (100 / bulbCount)}%`;
+                container.appendChild(bulb);
+            }
+        }
+
+        // Подсчёт выполненных задач
+        function getCheckedCount(day) {
+            const plans = plansData[day]?.plans || [];
+            let count = 0;
+            plans.forEach((_, idx) => {
+                if (checkedItems[`${day}-${idx}`]) count++;
+            });
+            return count;
+        }
+
+        // Создание календаря
+        function createCalendar() {
+            const calendar = document.getElementById('calendar');
+            
+            for (let day = 1; day <= 8; day++) {
+                const doorEl = document.createElement('div');
+                doorEl.className = 'calendar-door';
+                doorEl.dataset.day = day;
+                
+                const orn = ornaments[day % ornaments.length];
+                const data = plansData[day];
+                const plans = data?.plans || [];
+                const checkedCount = getCheckedCount(day);
+                
+                doorEl.innerHTML = `
+                    <div class="door-container">
+                        <div class="content-behind" data-day="${day}">
+                            <div class="content-mini-date">${day} января</div>
+                            <div class="content-mini-hint">${data?.weekday || ''}</div>
+                            <div class="content-mini-count">${checkedCount} / ${plans.length}</div>
+                        </div>
+                        <div class="door">
+                            <div class="door-front">
+                                <span class="door-ornament top-left">${orn}</span>
+                                <span class="door-ornament top-right">${orn}</span>
+                                <span class="day-number">${day}</span>
+                                <span class="door-ornament bottom-left">${orn}</span>
+                                <span class="door-ornament bottom-right">${orn}</span>
+                            </div>
+                            <div class="door-back"></div>
+                        </div>
+                    </div>
+                `;
+                
+                // Клик по дверце - открыть/закрыть
+                const door = doorEl.querySelector('.door');
+                door.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    door.classList.toggle('open');
+                });
+                
+                // Клик по контенту за дверцей - открыть модалку
+                const content = doorEl.querySelector('.content-behind');
+                content.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openModal(day);
+                });
+                
+                calendar.appendChild(doorEl);
+            }
+        }
+
+        // Открытие модального окна
+        function openModal(day) {
+            const modal = document.getElementById('modal');
+            const data = plansData[day];
+            
+            document.getElementById('modalDate').textContent = `${day} января 2026`;
+            document.getElementById('modalWeekday').textContent = data?.weekday || '';
+            
+            const plansContainer = document.getElementById('modalPlans');
+            plansContainer.innerHTML = (data?.plans || []).map((p, idx) => {
+                const itemKey = `${day}-${idx}`;
+                const isChecked = checkedItems[itemKey] ? 'checked' : '';
+                return `
+                    <div class="plan-item ${isChecked}" data-key="${itemKey}" data-day="${day}">
+                        <div class="plan-checkbox"></div>
+                        <div class="plan-content">
+                            <div class="plan-text">${p.text}</div>
+                            ${p.address ? `<div class="plan-address">${p.address}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Добавляем обработчики для чекбоксов
+            plansContainer.querySelectorAll('.plan-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const key = item.dataset.key;
+                    const day = item.dataset.day;
+                    item.classList.toggle('checked');
+                    
+                    if (item.classList.contains('checked')) {
+                        checkedItems[key] = true;
+                    } else {
+                        delete checkedItems[key];
+                    }
+                    saveState();
+                    
+                    // Обновляем счётчик на плитке
+                    updateTileCounter(day);
+                });
+            });
+            
+            modal.classList.add('active');
+        }
+
+        // Обновление счётчика на плитке
+        function updateTileCounter(day) {
+            const tile = document.querySelector(`.content-behind[data-day="${day}"] .content-mini-count`);
+            if (tile) {
+                const plans = plansData[day]?.plans || [];
+                const checkedCount = getCheckedCount(day);
+                tile.textContent = `${checkedCount} / ${plans.length}`;
+            }
+        }
+
+        // Закрытие модалки
+        document.getElementById('modalClose').addEventListener('click', () => {
+            document.getElementById('modal').classList.remove('active');
+        });
+
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') {
+                document.getElementById('modal').classList.remove('active');
+            }
+        });
+
+        // Закрытие по Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('modal').classList.remove('active');
+            }
+        });
+
+        // Создание снежинок
+        function createSnowflakes() {
+            const container = document.getElementById('snowflakes');
+            const snowflakeChars = ['❄', '❅', '❆', '✦', '✧'];
+            
+            for (let i = 0; i < 40; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.textContent = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.fontSize = (Math.random() * 1 + 0.5) + 'rem';
+                snowflake.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                snowflake.style.animationDelay = (Math.random() * 10) + 's';
+                snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+                container.appendChild(snowflake);
+            }
+        }
+
+        // Инициализация
+        createGarland();
+        createCalendar();
+        createSnowflakes();
+
+        // Зайчик
+        const bunnyContainer = document.getElementById('bunnyContainer');
+        const bunny = document.getElementById('bunny');
+        let bunnyVisible = false;
+
+        bunnyContainer.addEventListener('click', () => {
+            bunnyVisible = !bunnyVisible;
+            if (bunnyVisible) {
+                bunny.classList.add('visible');
+            } else {
+                bunny.classList.remove('visible');
+            }
+        });
+
+        // Перерисовка гирлянды при ресайзе
+        window.addEventListener('resize', () => {
+            document.getElementById('bulbs').innerHTML = '';
+            createGarland();
+        });
+    </script>
+</body>
+</html>
